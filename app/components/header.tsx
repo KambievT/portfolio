@@ -1,38 +1,34 @@
+const nav = [
+  { label: "Проекты", href: "#projects" },
+  { label: "Обо мне", href: "#about" },
+  { label: "Стек", href: "#stack" },
+  { label: "Контакты", href: "#contacts" },
+];
+
 export default function Header() {
   return (
-    <header className="my-10 border-b border-[#0b0b0b] pb-5">
-      <div className="flex items-center justify-between mx-10">
-        <h1 className="bg-gradient-to-r font-bold text-3xl from-[#EA941B] to-[#84530F] bg-clip-text text-transparent">
-          Timur
-        </h1>
-        <nav className="flex items-center gap-5">
-          <a
-            href="#"
-            className="font-semibold text-[#9CA3AF] hover:bg-gradient-to-r hover:from-[#EA941B] hover:to-[#84530F] hover:bg-clip-text hover:text-transparent transition"
-          >
-            Мои работы
-          </a>
+    <header className="sticky top-0 z-50 border-b border-[#2a2a2a] bg-black/70 backdrop-blur-lg">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+        <a
+          href="#"
+          className="bg-gradient-to-r from-[#EA941B] to-[#84530F] bg-clip-text text-2xl font-black text-transparent"
+        >
+          Timur.dev
+        </a>
 
-          <a
-            href="#"
-            className="font-semibold text-[#9CA3AF] hover:bg-gradient-to-r hover:from-[#EA941B] hover:to-[#84530F] hover:bg-clip-text hover:text-transparent transition"
-          >
-            Обо мне
-          </a>
-
-          <a
-            href="#"
-            className="font-semibold text-[#9CA3AF] hover:bg-gradient-to-r hover:from-[#EA941B] hover:to-[#84530F] hover:bg-clip-text hover:text-transparent transition"
-          >
-            Навыки и стек
-          </a>
-
-          <a
-            href="#"
-            className="font-semibold text-[#9CA3AF] hover:bg-gradient-to-r hover:from-[#EA941B] hover:to-[#84530F] hover:bg-clip-text hover:text-transparent transition"
-          >
-            Контакты
-          </a>
+        <nav className="hidden items-center gap-7 md:flex">
+          {nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="group relative text-sm font-semibold uppercase tracking-wide text-[#9CA3AF] transition"
+            >
+              <span className="group-hover:bg-gradient-to-r group-hover:from-[#EA941B] group-hover:to-[#84530F] group-hover:bg-clip-text group-hover:text-transparent">
+                {item.label}
+              </span>
+              <span className="absolute -bottom-2 left-0 h-[2px] w-0 bg-gradient-to-r from-[#EA941B] to-[#84530F] transition-all duration-300 group-hover:w-full" />
+            </a>
+          ))}
         </nav>
       </div>
     </header>
